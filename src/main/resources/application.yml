@@ -1,0 +1,50 @@
+server.port: 4242
+
+firewatch:
+  influxdb:
+    enable: false
+    url: http://localhost:8086
+    org:
+    bucket:
+    token:
+    server_start_wait: 0
+    range_last_status: 1h
+  logzio:
+    metrics:
+      provider: firewatch
+      enable: false
+      token:
+  slack:
+    enable: false
+    token:
+    welcome:
+      enabled: true
+      list: true
+    channel.app-default: firewatch-app
+    channel.test-on-startup: true
+    channel.allow.fallback: true
+
+  email:
+    enable: false
+    startup.email:
+    mailjet.apikey:
+      public:
+      private:
+  auth:
+    enabled: false
+    user:
+      admin:
+        username: admin
+        #by default, admin:password
+        password: $2a$10$jOtuVC.WWp9lc5.RRHAsze5dwk7P.EWUstXg8jBYi9fGexcU20bOG
+        role: ADMIN
+    secure.admin.all:
+      url: /**
+      role: ADMIN
+
+jasypt.encryptor:
+  algorithm: PBEWithMD5AndDES
+  iv-generator-classname: org.jasypt.iv.NoIvGenerator
+  password: ${FIREWATCHKEY:SECRET_FIREWATCH_KEY}
+
+

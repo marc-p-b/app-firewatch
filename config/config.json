@@ -1,0 +1,27 @@
+{
+  "defaults" : {
+    "delay" : 20000,
+    "timeout": 2000,
+    "retry": 0,
+    "retry_delay" : 1000,
+    "slack_channels" : ["firewatch-test"]
+  },
+  "recipients" :
+  [{
+    "name":"default",
+    "emails":["email1@domain.com","email1@domain.com"]
+  }],
+  "elements" : [{
+    "env": "prod",
+    "name": "wbe",
+    "endpoint": "self",
+    "url": "https://myapp.domain.com",
+    "auth_type" : "token",
+    "client-id" : "ENC(ENCODED DATA)",
+    "client-secret" : "ENC(ENCODED DATA)",
+    "refresh-url": "https://myapp.domain.com/oauth/token",
+    "refresh-params": "grant_type=client_credentials;scope=any",
+    "content": "UP",
+    "recipients" : ["default"]
+  }]
+}
