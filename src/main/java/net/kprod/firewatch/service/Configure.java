@@ -1,6 +1,7 @@
 package net.kprod.firewatch.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ulisesbocchio.jasyptspringboot.configuration.EnvCopy;
 import net.kprod.firewatch.data.WatchedElement;
 import net.kprod.firewatch.data.config.Element;
 import net.kprod.firewatch.data.config.FWConfigJson;
@@ -10,11 +11,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -24,9 +29,6 @@ import java.util.stream.Collectors;
 @Component
 public class Configure {
     private Logger LOG = LoggerFactory.getLogger(this.getClass());
-
-    @Value("${CONFIG_JSON_PATH}")
-    private String filepath;
 
     @Autowired
     private WatchService watchService;
@@ -54,6 +56,9 @@ public class Configure {
 
     private List<WatchedElement> listCC = new ArrayList<>();
 
+    @Value("${firewatch.config.filename:config.json}")
+    private String configFilename;
+
     //TODO startup with optional mail service
 
     @PostConstruct
@@ -65,8 +70,11 @@ public class Configure {
 
         FWConfigJson configJson;
         try {
+            URL rsConfig = Configure.class.getClassLoader().getResource(configFilename);
+            Path pathConfig = Paths.get(rsConfig.toURI());
+
             ObjectMapper objectMapper = new ObjectMapper();
-            configJson = objectMapper.readValue(Path.of(filepath).toFile(), FWConfigJson.class);
+            configJson = objectMapper.readValue(pathConfig.toFile(), FWConfigJson.class);
 
             for (Recipient r : configJson.getRecipients()) {
                 mailService.setRecipient(r.getName(), r);
@@ -116,6 +124,9 @@ public class Configure {
             throw new RuntimeException(e);
         } catch (ConfigException e) {
             LOG.error("Failed to configure an element", e);
+            throw new RuntimeException(e);
+        } catch (URISyntaxException e) {
+            LOG.error("Failed to load config", e);
             throw new RuntimeException(e);
         }
 

@@ -37,15 +37,7 @@
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpclient</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-mail</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.slack.api</groupId>
-            <artifactId>slack-api-client</artifactId>
-            <version>1.2.1</version>
-        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -65,22 +57,32 @@
             <version>2.7.0</version>
         </dependency>
 
+        <!-- influx db -->
         <dependency>
             <groupId>com.influxdb</groupId>
             <artifactId>influxdb-client-java</artifactId>
             <version>2.0.0</version>
         </dependency>
 
+        <!-- logzio -->
         <dependency>
             <groupId>io.logz.micrometer</groupId>
             <artifactId>micrometer-registry-logzio</artifactId>
             <version>1.0.1</version>
         </dependency>
 
+        <!-- mailjet -->
         <dependency>
             <groupId>com.mailjet</groupId>
             <artifactId>mailjet-client</artifactId>
             <version>5.2.0</version>
+        </dependency>
+
+        <!-- slack -->
+        <dependency>
+            <groupId>com.slack.api</groupId>
+            <artifactId>slack-api-client</artifactId>
+            <version>1.2.1</version>
         </dependency>
     </dependencies>
 

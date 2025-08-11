@@ -13,7 +13,7 @@
   }],
   "elements" : [{
     "env": "prod",
-    "name": "wbe",
+    "name": "myapp",
     "endpoint": "self",
     "url": "https://myapp.domain.com",
     "auth_type" : "token",
